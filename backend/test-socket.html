@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Queue Display Test</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <h1>Live Queue Display</h1>
+    <div id="status">Connecting...</div>
+    <div id="events"></div>
+
+    <script>
+        const socket = io('http://localhost:5000');
+
+        socket.on('connect', () => {
+            document.getElementById('status').innerHTML = 
+                '✅ Connected to server!';
+        });
+
+        socket.on('queue-updated', (data) => {
+            const div = document.getElementById('events');
+            div.innerHTML += `
+                <p>📢 Event: ${data.event} — 
+                Ticket #${data.ticket.ticket_number} 
+                Status: ${data.ticket.status}</p>
+            `;
+        });
+    </script>
+</body>
+</html>

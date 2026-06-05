@@ -5,8 +5,7 @@ const jwt = require('jsonwebtoken');
 const authMiddleware = (req, res, next) => {
     const authHeader = req.headers['authorization'];
     const token = authHeader && authHeader.split(' ')[1];
-    console.log('Token received:', token);
-    console.log('JWT Secret:', process.env.JWT_SECRET);
+
 
     //Step 2: Check if token exists 
     if (!token){

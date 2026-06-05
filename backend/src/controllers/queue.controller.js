@@ -1,9 +1,6 @@
-const {
-    createTicket,
-    callNextTicket,
-    completeTicket,
-    getQueueStatus
-} = require('../services/queue.service');
+const { createTicket, callNextTicket, completeTicket, getQueueStatus } = require('../services/queue.service');
+const { notifyPatient } = require('../services/notification.service');
+const pool = require('../config/db');
 
 const checkIn = async (req, res) => {
     try {
@@ -15,7 +12,6 @@ const checkIn = async (req, res) => {
 
         const ticket = await createTicket(patientId, priorityType);
 
-        // Broadcast new ticket to all screens
         const io = req.app.get('io');
         io.emit('queue-updated', {
             event: 'ticket-created',
@@ -38,13 +34,27 @@ const callNext = async (req, res) => {
             return res.status(404).json({ message: 'No waiting tickets' });
         }
 
-        // Get the io instance and emit to all connected clients
         const io = req.app.get('io');
         io.emit('queue-updated', {
             event: 'ticket-called',
             ticket: ticket
         });
 
+        // Notify next 3 waiting patients
+        const waitingTickets = await pool.query(
+            `SELECT id FROM queue_tickets
+             WHERE status = 'waiting'
+             AND queue_date = CURRENT_DATE
+             ORDER BY ticket_number ASC
+             LIMIT 3`
+        );
+
+        for (const t of waitingTickets.rows) {
+            await notifyPatient(t.id).catch(err =>
+                console.error('Notification failed FULL ERROR:', err)
+            );
+        }
+
         res.json(ticket);
 
     } catch (error) {
@@ -53,13 +63,10 @@ const callNext = async (req, res) => {
     }
 };
 
-// Complete a ticket
 const complete = async (req, res) => {
     try {
         const { ticketId } = req.params;
-
         const ticket = await completeTicket(ticketId);
-
         res.json(ticket);
     } catch (error) {
         console.error(error);
@@ -67,11 +74,9 @@ const complete = async (req, res) => {
     }
 };
 
-// Get current queue status
 const getStatus = async (req, res) => {
     try {
         const queue = await getQueueStatus();
-
         res.json(queue);
     } catch (error) {
         console.error(error);
@@ -79,9 +84,4 @@ const getStatus = async (req, res) => {
     }
 };
 
-module.exports = {
-    checkIn,
-    callNext,    
-    complete,
-    getStatus
-};
+module.exports = { checkIn, callNext, complete, getStatus };

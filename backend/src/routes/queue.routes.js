@@ -7,6 +7,6 @@ const authMiddleware = require('../middleware/auth.middleware');
 router.post('/checkin', authMiddleware, checkIn);
 router.post('/call-next', authMiddleware, callNext);
 router.put('/complete/:ticketId', authMiddleware, complete);
-router.get('/status', authMiddleware, getStatus);
+router.get('/status', getStatus);
 
 module.exports = router;

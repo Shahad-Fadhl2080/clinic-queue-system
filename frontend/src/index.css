@@ -1,0 +1,173 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color: white;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.display { height: 100vh; display: flex; flex-direction: column; }
+
+.header {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding: 18px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+}
+
+.header p {
+  font-size: 22px;
+  color: #00d4ff;
+  font-weight: 300;
+  letter-spacing: 3px;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  gap: 24px;
+  padding: 24px 40px;
+}
+
+.now-serving {
+  flex: 2;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(0,212,255,0.3);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(0,212,255,0.1);
+}
+
+.now-serving::before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(0,212,255,0.15), transparent);
+  border-radius: 50%;
+}
+
+.label {
+  font-size: 18px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  z-index: 1;
+}
+
+.ticket-number {
+  font-size: 180px;
+  font-weight: 900;
+  background: linear-gradient(180deg, #00d4ff, #7b2ff7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  z-index: 1;
+  text-shadow: none;
+}
+
+.no-ticket {
+  font-size: 120px;
+  color: rgba(255,255,255,0.12);
+  font-weight: 100;
+  z-index: 1;
+  letter-spacing: 20px;
+}
+
+.status-badge {
+  margin-top: 20px;
+  background: rgba(0,212,255,0.15);
+  border: 1px solid rgba(0,212,255,0.4);
+  border-radius: 30px;
+  padding: 8px 28px;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #00d4ff;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+.waiting {
+  flex: 1;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.waiting h2 {
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.no-waiting {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.2);
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.ticket-item {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 3px solid #7b2ff7;
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ticket-item .num {
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+}
+
+.ticket-item .tag {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.priority-tag {
+  background: rgba(255,165,0,0.2);
+  color: orange;
+  border: 1px solid rgba(255,165,0,0.3);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}

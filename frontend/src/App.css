@@ -4,8 +4,8 @@ body {
   background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
   color: white;
   font-family: 'Segoe UI', Arial, sans-serif;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
 .display { height: 100vh; display: flex; flex-direction: column; }
@@ -319,4 +319,74 @@ body {
   background: rgba(0,212,255,0.15);
   border-color: #00d4ff;
   color: #00d4ff;
+}
+
+.receptionist-dashboard {
+  min-height: 100vh;
+  padding: 80px 40px 40px;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  font-size: 28px;
+  background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.call-next-btn {
+  background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 28px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: opacity 0.2s;
+}
+
+.call-next-btn:hover { opacity: 0.85; }
+
+.queue-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.queue-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.queue-card h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #00d4ff;
+}
+
+.queue-card p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 6px;
+}
+
+.status-called {
+  border-color: rgba(0,212,255,0.4);
+  background: rgba(0,212,255,0.08);
+}
+
+.status-waiting {
+  border-color: rgba(123,47,247,0.4);
 }

@@ -3,6 +3,7 @@ import { io } from 'socket.io-client';
 import axios from 'axios';
 import './App.css';
 import CheckIn from './CheckIn';
+import Receptionist from './Receptionist';
 
 const socket = io('http://localhost:5000');
 
@@ -40,6 +41,9 @@ function App() {
         </button>
         <button onClick={() => setView('checkin')} className={view === 'checkin' ? 'active' : ''}>
           Patient Check-in
+        </button>
+        <button onClick={() => setView('receptionist')} className={view === 'receptionist' ? 'active' : ''}>
+        Receptionist
         </button>
       </nav>
 
@@ -84,6 +88,7 @@ function App() {
       )}
 
       {view === 'checkin' && <CheckIn />}
+      {view === 'receptionist' && <Receptionist />}
     </div>
   );
 }
